@@ -1,0 +1,211 @@
+.typebench-session {
+  --bench-ink: #192c31;
+  --bench-bone: #eee8d4;
+  --bench-glaze: #96c2b3;
+  --bench-copper: #e4a578;
+  width: 100%;
+  color: var(--bench-bone);
+  font: 400 1rem/1.45 var(--body, system-ui, sans-serif);
+  text-align: left;
+}
+.typebench-instrument {
+  padding: clamp(1rem, 3.8vw, 2.5rem);
+  background: radial-gradient(ellipse at 10% 0%, #34494b, transparent 63%), var(--bench-ink);
+}
+.typebench-guide {
+  display: block;
+  width: 100%;
+}
+.typebench-label, .typebench-read-label {
+  display: block;
+  color: #c5d1c7;
+  font-size: .87rem;
+  font-weight: 550;
+}
+.typebench-passage {
+  display: block;
+  margin: .3rem 0 .55rem;
+  font: 400 clamp(1.75rem, 4.25vw, 3.4rem)/1.3 var(--atlas-serif, Georgia, serif);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.typebench-glyph {
+  padding-bottom: .03em;
+  color: #c1cbc4;
+}
+.typebench-glyph[data-state="next"] {
+  color: #fff8e6;
+  border-bottom: .065em solid var(--bench-copper);
+}
+.typebench-glyph[data-state="hit"] { color: #a8d6c2; }
+.typebench-glyph[data-state="miss"] {
+  color: #ffb7a5;
+  text-decoration: underline wavy .07em;
+  text-underline-offset: .12em;
+}
+.typebench-input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: .36rem 0 .48rem;
+  border: 0;
+  border-bottom: 1px solid #84938f;
+  border-radius: 0;
+  background: transparent;
+  color: #fff9e7;
+  caret-color: #9fd7be;
+  font: 450 1rem/1.4 var(--body, system-ui, sans-serif);
+}
+.typebench-input::placeholder { color: #b1bfb9; opacity: 1; }
+.typebench-input:focus { outline: none; border-bottom: 2px solid var(--bench-glaze); }
+.typebench-input[readonly] { border-color: #506562; }
+
+.typebench-keyboard {
+  --key-gap: clamp(2px, .52vw, 6px);
+  --unit: calc((100% - 9 * var(--key-gap)) / 10);
+  width: min(100%, 640px);
+  margin: clamp(1.1rem, 3vw, 1.95rem) auto 1rem;
+  padding: clamp(5px, 1.2vw, 14px);
+  border: 1px solid #73837e;
+  border-radius: clamp(8px, 1.5vw, 17px);
+  background: linear-gradient(140deg, #566864, #394d4b 42%, #324340);
+  box-shadow: inset 0 1px 1px #adbbb2, inset 0 -4px 1px #273733, 0 4px 0 #172822, 0 8px 12px #101b1c66;
+}
+.typebench-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--key-gap);
+}
+.typebench-row + .typebench-row { margin-top: var(--key-gap); }
+.typebench-key {
+  --key-face: #dedbc8;
+  --key-light: #f5edd8;
+  --key-lip: #a6a492;
+  flex: 0 0 var(--unit);
+  height: clamp(32px, 5vw, 48px);
+  min-width: 0;
+  padding: 0 0 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  border: 1px solid #263b37;
+  border-radius: 16% 16% 19% 18% / 22% 22% 16% 16%;
+  background: radial-gradient(ellipse at 35% 10%, var(--key-light), transparent 78%), var(--key-face);
+  box-shadow: inset 0 -4px 0 var(--key-lip), inset 0 1px 2px #fff7, 0 1px 1px #172824;
+  color: #34403c;
+  font: 650 clamp(.8rem, 1.45vw, 1.08rem)/1 var(--body, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+.typebench-key[data-side="right"] {
+  --key-face: #abc9b9;
+  --key-light: #d3e2cc;
+  --key-lip: #829f91;
+}
+.typebench-key[data-key="f"], .typebench-key[data-key="j"] { text-decoration: underline; text-underline-offset: .23em; }
+.typebench-key[data-side="utility"] {
+  --key-face: #a4bdbc;
+  --key-light: #c6d7ca;
+  --key-lip: #7c9a96;
+  border-radius: 6px;
+  min-height: 32px;
+  height: clamp(32px, 4vw, 39px);
+  font-size: .78rem;
+}
+.typebench-key[data-key=" "] { flex-basis: 44%; }
+.typebench-key[data-key="Backspace"] { flex-basis: max(16%, 55px); }
+.typebench-key.is-down, .typebench-keyboard[aria-disabled="false"] .typebench-key:active {
+  --key-face: #e2b287;
+  --key-light: #f3ce9e;
+  --key-lip: #a17a5b;
+  box-shadow: inset 0 -1px 0 var(--key-lip), inset 0 1px 4px #70482a55;
+  transform: translateY(2px);
+}
+.typebench-keyboard[aria-disabled="true"] .typebench-key { cursor: default; }
+.typebench-readout {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  margin-top: 1.15rem;
+}
+.typebench-reading { flex-shrink: 0; }
+.typebench-read-value {
+  display: block;
+  min-height: 1.45em;
+  color: #fbecd6;
+  font-size: 1.07rem;
+  font-variant-numeric: tabular-nums;
+}
+.typebench-ribbon {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 4px;
+  width: min(50%, 245px);
+  height: 37px;
+  border-bottom: 1px solid #7a8b83;
+}
+.typebench-beat {
+  display: block;
+  flex: 1 1 auto;
+  max-width: 13px;
+  height: var(--height);
+  border-radius: 2px 2px 0 0;
+  background: var(--bench-glaze);
+}
+.typebench-beat[data-longest] { background: var(--bench-copper); }
+.typebench-details {
+  padding: .95rem clamp(1rem, 3.8vw, 2.5rem) 1.4rem;
+  background: #223539;
+}
+.typebench-message {
+  margin: 0 0 .7rem;
+  color: #dce0d2;
+  font-size: .94rem;
+}
+.typebench-tools { display: flex; gap: .4rem 1.1rem; align-items: center; flex-wrap: wrap; }
+.typebench-action, .typebench-summary {
+  min-height: 37px;
+  padding: .45rem 0;
+  border: 0;
+  background: none;
+  color: #ece8d7;
+  cursor: pointer;
+  font: 600 .9rem/1.4 var(--body, system-ui, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: #93a99e;
+}
+.typebench-action:hover, .typebench-summary:hover { color: #ffcca7; }
+.typebench-action:focus-visible, .typebench-summary:focus-visible, .typebench-key:focus-visible {
+  outline: 2px solid #f2c38f;
+  outline-offset: 2px;
+}
+.typebench-intervals { margin-top: .8rem; border-top: 1px solid #4d6363; }
+.typebench-summary { display: list-item; width: fit-content; text-decoration: none; }
+.typebench-interval-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: .35rem 1.3rem;
+  margin: .2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.typebench-interval {
+  display: flex;
+  justify-content: space-between;
+  color: #efeddb;
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+}
+.typebench-time { color: #b7c8bf; }
+@media (max-width: 520px) {
+  .typebench-keyboard { padding: 6px 3px 9px; }
+  .typebench-key { height: 38px; min-height: 0; }
+  .typebench-action, .typebench-summary, .typebench-input { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typebench-key.is-down, .typebench-keyboard .typebench-key:active { transform: none; }
+}

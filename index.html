@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#829abe" />
+    <meta
+      name="description"
+      content="My project portfolio. Pass through a celestial doorway, visit six islands and explore the constellations above them."
+    />
+    <title>Sky Atlas — My portfolio</title>
+    <link rel="icon" href="./assets/atlas-mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="./art/celestial-day.webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./flight.css" />
+    <link rel="stylesheet" href="./night.css" />
+    <link rel="stylesheet" href="./atlas.css" />
+    <link rel="stylesheet" href="./island-map.css" />
+    <link rel="stylesheet" href="./projects-folio.css" />
+    <link rel="stylesheet" href="./marginalia.css" />
+    <link rel="stylesheet" href="./kiln-landing.css" />
+    <link rel="stylesheet" href="./type-studio.css" />
+    <link rel="stylesheet" href="./typebench-session.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main
+      id="world"
+      aria-label="Sky Atlas, my project portfolio"
+      data-place="gate"
+    >
+      <section class="scene active" id="gate" aria-label="The Celestial Gate">
+        <div id="gate-plane">
+          <img
+            id="gate-day"
+            src="./art/celestial-day.webp"
+            alt="An ivory and gold doorway at the end of a marble causeway, among pillars that rise out of the clouds."
+            fetchpriority="high"
+          />
+          <img id="gate-night" alt="" aria-hidden="true" />
+          <button
+            type="button"
+            id="through-gate"
+            aria-label="Enter the islands through the celestial door"
+            title="Enter the islands"
+          ></button>
+          <button
+            type="button"
+            id="signature-star"
+            aria-label="Read the astronomer’s margin note"
+            title="A note in the stars"
+            hidden
+          >
+            <span>✧</span>
+          </button>
+        </div>
+        <h1 class="sr-only">Sky Atlas, my project journal</h1>
+      </section>
+      <section
+        class="scene"
+        id="isles"
+        aria-label="The Drifting Isles"
+        inert
+      ></section>
+      <section
+        class="scene"
+        id="stars"
+        aria-label="The Star Sea"
+        inert
+      ></section>
+      <section class="scene" id="island" aria-label="Island landing" inert>
+        <div class="landing-camera">
+          <div class="landing-plane" id="landing-plane">
+            <img id="landing-image" alt="" />
+            <button class="scene-pin landing-pin" id="object-pin">
+              <span class="pin-gem"></span><span class="pin-label"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <canvas id="atmosphere" aria-hidden="true"></canvas>
+      <div class="lens-shade" aria-hidden="true"></div>
+      <header class="world-header">
+        <a
+          href="#gate"
+          id="brand-home"
+          class="atlas-brand"
+          aria-label="my portfolio, return to the gate"
+          ><img
+            src="./assets/atlas-mark.svg"
+            width="32"
+            height="32"
+            alt=""
+          /><span>my portfolio</span></a
+        >
+        <div class="atlas-tools">
+          <button
+            id="chart-open"
+            class="chrome-label"
+            aria-haspopup="dialog"
+            aria-label="Open world map"
+          >
+            <svg class="glyph">
+              <use href="./assets/journey-icons.svg#map" /></svg
+            ><span>Map</span>
+          </button>
+          <button
+            id="light-switch"
+            class="chrome-label"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch the gate to night"
+          >
+            <svg class="glyph">
+              <use
+                id="light-symbol"
+                href="./assets/journey-icons.svg#moon"
+              /></svg
+            ><span id="light-label">Night</span>
+          </button>
+          <button
+            id="sound"
+            class="chrome-label sound"
+            aria-pressed="false"
+            aria-label="Enable music"
+          >
+            <svg class="glyph">
+              <use
+                id="sound-symbol"
+                href="./assets/journey-icons.svg#mute"
+              /></svg
+            ><span id="sound-label">Music off</span>
+          </button>
+        </div>
+      </header>
+      <div class="world-hud">
+        <div class="place-caption">
+          <div class="caption-overline">
+            <span class="solar-dot"></span
+            ><span id="time-label">Celestial Gate · Afternoon</span>
+          </div>
+          <h2 id="place-name">Sky Atlas</h2>
+          <p id="place-detail">A collection of projects in the clouds.</p>
+        </div>
+        <div class="movement">
+          <button id="advance" class="travel-action">
+            <span id="advance-label">Explore the islands</span>
+          </button>
+          <span id="travel-hint">Or select the door</span>
+        </div>
+        <button
+          id="look-up"
+          class="look-control"
+          type="button"
+          aria-label="Look up at the sky"
+          aria-pressed="false"
+        >
+          <svg class="glyph"><use href="./assets/journey-icons.svg#look" /></svg
+          ><span>Look up</span>
+        </button>
+        <button
+          class="route-index"
+          type="button"
+          id="route-map"
+          aria-label="Open island directory"
+        >
+          <span id="route-count">Island directory</span>
+        </button>
+      </div>
+      <aside id="sky-note" aria-labelledby="sky-note-title" hidden>
+        <button
+          type="button"
+          id="close-sky-note"
+          aria-label="Close margin note"
+        >
+          <svg class="glyph">
+            <use href="./assets/journey-icons.svg#close" />
+          </svg>
+        </button>
+        <p class="note-byline">From my notebook</p>
+        <h2 id="sky-note-title"></h2>
+        <p id="sky-note-body"></p>
+        <p id="sky-note-detail"></p>
+        <button id="sky-note-action" class="ink-button" hidden></button>
+      </aside>
+      <p class="sr-only" role="status" id="announcement"></p>
+    </main>
+    <dialog id="map-dialog" aria-labelledby="chart-title">
+      <div class="survey-sheet">
+        <header class="survey-header">
+          <h2 id="chart-title">Island atlas</h2>
+          <button
+            class="dialog-close"
+            data-dismiss
+            autofocus
+            aria-label="Close island atlas"
+          >
+            <svg class="glyph">
+              <use href="./assets/journey-icons.svg#close" />
+            </svg>
+          </button>
+        </header>
+        <div class="survey-body">
+          <figure class="survey-figure">
+            <div class="survey-chart" id="survey-chart">
+              <img
+                src="./art/island-survey.webp"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                alt="Topographic map of six islands, from the observatory in the northwest to the amphitheatre in the southeast."
+              />
+            </div>
+            <figcaption>
+              Choose an island on the map or in the directory.
+            </figcaption>
+          </figure>
+          <nav class="survey-directory" aria-label="Island directory">
+            <h3>The islands</h3>
+            <ol id="island-directory"></ol>
+          </nav>
+        </div>
+        <footer class="survey-footer">
+          <nav aria-label="Places in the atlas">
+            <button data-destination="gate" type="button">Celestial Gate</button
+            ><button data-destination="isles" type="button">
+              Island flight</button
+            ><button data-destination="stars" type="button">Star Sea</button>
+          </nav>
+          <div class="survey-studies">
+            <button id="meet-pip" type="button">Meet Pip</button
+            ><button id="harbor-model" type="button">Harbor miniature</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+    <dialog id="folio" aria-labelledby="folio-title">
+      <article class="folio-sheet">
+        <button class="dialog-close" data-dismiss aria-label="Close field note">
+          <svg class="glyph">
+            <use href="./assets/journey-icons.svg#close" />
+          </svg>
+        </button>
+        <div class="plate" id="plate"></div>
+        <div class="folio-text">
+          <div class="folio-kicker" id="folio-kicker"></div>
+          <h2 id="folio-title"></h2>
+          <div class="ink-rule"><i>✦</i></div>
+          <p id="folio-story"></p>
+          <ul id="project-tags" hidden></ul>
+          <p class="folio-meta" id="folio-meta"></p>
+          <button id="folio-action" class="ink-button" hidden></button
+          ><a id="project-link" class="ink-button" hidden>Visit project</a
+          ><a id="source-link" class="ink-button" hidden>View source</a>
+        </div>
+      </article>
+    </dialog>
+    <noscript
+      ><div class="no-script">
+        Enable JavaScript to travel through Sky Atlas’s islands and night sky.
+      </div></noscript
+    >
+  </body>
+</html>

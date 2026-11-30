@@ -1,0 +1,122 @@
+.kiln-stations {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.kiln-station {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.kiln-station[data-chapter="glaze"]     { --x: 28%; --y: 53%; --w: 11%; --h: 12.5%; }
+.kiln-station[data-chapter="typing"]    { --x: 41%; --y: 55.6%; --w: 21%; --h: 9.8%; }
+.kiln-station[data-chapter="film"]      { --x: 62.1%; --y: 42.2%; --w: 10.5%; --h: 20.6%; }
+
+.kiln-station > span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 0.52rem);
+  transform: translateX(-50%);
+  color: #f9f4df;
+  background: #203b35f2;
+  padding: 0.32rem 0.67rem;
+  border: 1px solid #d6d5b6c4;
+  border-radius: 0.23rem;
+  box-shadow: 0 2px 8px #1b191b44;
+  font: 550 0.875rem/1.15 var(--body);
+  white-space: nowrap;
+}
+
+.kiln-station > span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 0.55rem;
+  border-left: 1px solid #fff5d9;
+  box-shadow: 1px 0 #423c2d55;
+}
+
+.kiln-station:focus-visible {
+  outline: none;
+}
+
+.kiln-station:focus-visible > span,
+.kiln-station:active > span {
+  color: #182e2b;
+  background: #fff5d8;
+  outline: 2px solid #173c37;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .kiln-station:hover > span {
+    color: #192e2a;
+    background: #fff5d8;
+  }
+}
+
+/* The firelight sits in the kiln opening in each painting. */
+.kiln-courtyard::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 72.7%;
+  top: 45.3%;
+  width: 3.8%;
+  height: 5.8%;
+  background: radial-gradient(ellipse at 50% 78%, #ffe891aa, #ffb44c38 42%, transparent 72%);
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #island.active .kiln-courtyard::after {
+    animation: kiln-firelight 4.6s ease-in-out infinite alternate;
+  }
+  body:has(dialog[open]) #island.active .kiln-courtyard::after {
+    animation-play-state: paused;
+  }
+  @keyframes kiln-firelight {
+    0%, 54% { opacity: 0.28; }
+    24%, 76%, 100% { opacity: 0.92; }
+  }
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .landing-plane.kiln-courtyard {
+    width: max(100%, calc(100dvh * 941 / 1672));
+    aspect-ratio: 941 / 1672;
+  }
+  .kiln-station[data-chapter="glaze"]     { --x: 18.4%; --y: 50.5%; --w: 19%; --h: 7.5%; }
+  .kiln-station[data-chapter="typing"]    { --x: 34%; --y: 57.1%; --w: 32.5%; --h: 5%; }
+  .kiln-station[data-chapter="film"]      { --x: 59%; --y: 45.7%; --w: 18.7%; --h: 11%; }
+  .kiln-station:not([data-chapter="typing"]) > span {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+  }
+  .kiln-station:not([data-chapter="typing"]) > span::before {
+    bottom: auto;
+    top: 100%;
+  }
+  .kiln-courtyard::after {
+    left: 69%;
+    top: 42.8%;
+    width: 6.2%;
+    height: 3.2%;
+  }
+}
+
+@media (min-aspect-ratio: 22/10) {
+  .landing-plane.kiln-courtyard {
+    transform: translate(-50%, -55%);
+  }
+}

@@ -1,0 +1,220 @@
+.flight-world {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  background: #c1c8e5;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.flight-world:focus {
+  outline: 0;
+}
+.flight-world.flight-dragging,
+.flight-dragging .flight-isle {
+  cursor: grabbing;
+}
+.flight-sky,
+.flight-mist,
+.flight-airways {
+  position: absolute;
+  pointer-events: none;
+}
+.flight-sky {
+  inset: -4% -10%;
+  z-index: 0;
+  background: url("./art/flight-sky.webp") center 51% / cover no-repeat;
+  will-change: transform;
+}
+.flight-airways {
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.flight-trail {
+  fill: none;
+  stroke: rgba(255, 250, 222, 0.88);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 8;
+  filter: drop-shadow(0 1px 0.5px #594a6745);
+}
+.flight-mail {
+  filter: drop-shadow(0 1px 2px #6a537063);
+}
+.flight-mist {
+  inset: 69% -20% -8%;
+  z-index: 16;
+  background: url("./art/flight-sky.webp") center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #0009 58%, #000);
+  opacity: 0.82;
+  will-change: transform;
+}
+.flight-world .flight-isle {
+  appearance: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #372c36;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+.flight-isle img {
+  translate: 0 var(--island-float, 0px);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: var(--flight-haze, 1);
+}
+.flight-isle-sign {
+  translate: 0 var(--island-float, 0px);
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid #e5cc96;
+  border-radius: 3px;
+  background: linear-gradient(#fff5da, #f3e0b4);
+  box-shadow:
+    0 2px 0 #9a7753,
+    0 5px 20px #34254835,
+    inset 0 0 0 2px #fff9e9;
+  color: #443735;
+  font: 400 15px/1.2 var(--display, Georgia, serif);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.flight-isle-sign::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  background: #fff5da;
+  border: solid #977958;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.flight-isle-sign svg {
+  width: 13px;
+  height: 13px;
+  fill: #a47c39;
+}
+.flight-isle[data-current="false"] .flight-isle-sign {
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.flight-isle[data-current="false"] .flight-isle-sign svg {
+  display: none;
+}
+.flight-world .flight-isle:focus-visible {
+  outline: none;
+}
+.flight-isle:focus-visible .flight-isle-sign,
+.flight-isle:hover .flight-isle-sign {
+  background: #fffdf0;
+  box-shadow:
+    0 0 0 3px #645370,
+    0 5px 18px #33243f33;
+}
+.flight-world .flight-turn {
+  position: absolute;
+  z-index: 18;
+  top: 53%;
+  transform: translateY(-50%);
+  display: grid;
+  width: 44px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #fff7ddca;
+  border-radius: 50%;
+  background: #46364b78;
+  color: #fff8e8;
+  box-shadow: 0 2px 10px #49364c22;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.flight-turn--west {
+  left: max(16px, env(safe-area-inset-left));
+}
+.flight-turn--east {
+  right: max(16px, env(safe-area-inset-right));
+}
+.flight-world .flight-turn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.flight-turn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+.flight-turn:hover,
+.flight-turn:focus-visible {
+  background: #493950cf;
+}
+.flight-world .flight-turn:focus-visible {
+  outline: 2px solid #fff9e3;
+  outline-offset: 3px;
+}
+.flight-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .flight-world .flight-turn {
+    width: 36px;
+    height: 44px;
+    border-radius: 50px;
+  }
+  .flight-turn--west {
+    left: 8px;
+  }
+  .flight-turn--east {
+    right: 8px;
+  }
+  .flight-isle-sign {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .flight-mist {
+    background-size: auto 160%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight-isle,
+  .flight-sky,
+  .flight-mist {
+    will-change: auto;
+  }
+}

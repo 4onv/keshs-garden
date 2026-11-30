@@ -1,0 +1,614 @@
+#folio {
+  width: min(860px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border-radius: 8px;
+  background: #faf8f3;
+  box-shadow: 0 20px 76px #141b263d;
+  overscroll-behavior: contain;
+}
+#folio .folio-sheet {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  border: 1px solid #d8cfbf;
+  background: #faf8f3;
+}
+#folio .plate {
+  grid-area: 1 / 1;
+  position: sticky;
+  top: 0;
+  align-self: stretch;
+  min-height: clamp(350px, 53dvh, 530px);
+  height: auto;
+  max-height: calc(100dvh - 2.2rem);
+  background: radial-gradient(ellipse at 48% 45%, #f2ece0, #e8e0d2);
+}
+#folio .plate img.fit-project {
+  object-fit: contain;
+  padding: clamp(0.6rem, 1.4vw, 1.3rem);
+}
+#folio .folio-viewer,
+#folio .folio-poster {
+  transition: opacity 200ms ease;
+}
+#folio .folio-viewer {
+  opacity: 0;
+  pointer-events: none;
+  --poster-color: transparent;
+  --progress-bar-height: 0;
+}
+#folio .model-ready .folio-viewer {
+  opacity: 1;
+  pointer-events: auto;
+}
+#folio .model-ready .folio-poster {
+  opacity: 0;
+}
+#folio .dialog-close {
+  grid-area: 1 / 2;
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+  right: auto;
+  z-index: 3;
+  margin: 12px 12px 0 0;
+  width: 37px;
+  height: 37px;
+  background: #fbf9f2ed;
+  border-color: #b7aa98a8;
+}
+#folio .folio-text {
+  grid-area: 1 / 2;
+  min-width: 0;
+  padding: clamp(2.9rem, 5.4vw, 4rem) clamp(1.6rem, 3.4vw, 3rem);
+  background: linear-gradient(90deg, #c4b59c14, transparent 1rem), #faf8f3;
+  overflow-wrap: anywhere;
+}
+#folio .folio-kicker {
+  color: #776c60;
+  font-weight: 650;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+#folio .folio-text h2 {
+  font-size: clamp(2rem, 3.15vw, 3.05rem);
+  letter-spacing: -0.052em;
+  color: #3a3435;
+}
+#folio .ink-rule {
+  width: 2.3rem;
+  height: 1px;
+  margin: 0.35rem 0 1.15rem;
+  background: #bda98b;
+}
+#folio .ink-rule i,
+#folio .ink-rule::after {
+  display: none;
+}
+#folio #folio-story {
+  white-space: pre-line;
+  line-height: 1.63;
+  color: #504c47;
+}
+#project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.52rem;
+  list-style: none;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  color: #665f56;
+  font: 550 0.78rem/1.5 var(--body, Arial, sans-serif);
+}
+#project-tags li {
+  max-width: 100%;
+  padding: 0.13rem 0.46rem;
+  border: 1px solid #d8cfc1;
+  border-radius: 4px;
+}
+#folio .folio-meta {
+  margin-top: 0.94rem;
+  color: #746a5d;
+  font-size: 0.83rem;
+}
+.folio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin-top: 1.15rem;
+}
+#folio .ink-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 35px;
+  margin-top: 0.75rem;
+  border-color: #b6a594;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #4d4742;
+}
+#folio .folio-links .ink-button {
+  margin: 0;
+}
+#folio #project-link {
+  padding: 0.5rem 0.85rem;
+  background: #424b47;
+  color: #fffdf6;
+  border: 1px solid #424b47;
+  border-radius: 4px;
+}
+#folio #project-link:hover {
+  background: #303a35;
+}
+#folio .ink-button:focus-visible,
+#folio .dialog-close:focus-visible {
+  outline-color: #6a694f;
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  #folio {
+    width: calc(100vw - 1.25rem);
+    max-height: calc(100dvh - 1.4rem);
+  }
+  #folio .folio-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #folio .plate {
+    position: relative;
+    grid-area: 1 / 1;
+    min-height: 0;
+    height: clamp(160px, 31dvh, 300px);
+  }
+  #folio .dialog-close {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  #folio .folio-text {
+    grid-area: 2 / 1;
+    padding: 1.45rem 1.45rem 1.7rem;
+  }
+  #folio .ink-button {
+    min-height: 42px;
+  }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  #folio .folio-sheet {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+  }
+  #folio .plate {
+    position: sticky;
+    grid-area: 1 / 1;
+    min-height: 0;
+    height: calc(100dvh - 2.3rem);
+  }
+  #folio .folio-text {
+    grid-area: 1 / 2;
+    padding: 2.3rem 1.65rem 1.5rem;
+  }
+  #folio .dialog-close {
+    grid-area: 1 / 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #folio .folio-viewer,
+  #folio .folio-poster {
+    transition: none;
+  }
+}
+
+#folio.garage-folio {
+  width: min(1160px, calc(100vw - 2rem));
+  border: 0;
+  border-radius: 5px;
+  background: #e9e8e1;
+}
+#folio.garage-folio .folio-sheet {
+  grid-template-columns: minmax(0, 2.25fr) minmax(245px, 1fr);
+  border: 0;
+}
+#folio.garage-folio .plate {
+  display: block;
+  position: relative;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  padding: 0;
+  color: #eef1ed;
+  background: #192023;
+  text-align: left;
+}
+#folio.garage-folio .folio-text {
+  padding: clamp(3.6rem, 6vw, 5.1rem) clamp(1.4rem, 2.6vw, 2.35rem) 2rem;
+  background: #eeede6;
+}
+#folio.garage-folio .folio-kicker {
+  color: #735449;
+}
+#folio.garage-folio .ink-rule {
+  background: #894e3f;
+}
+#folio.garage-folio .garage-page {
+  margin: 0;
+}
+.garage-chapters,
+.garage-options {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 0;
+}
+.garage-chapters {
+  padding: 0 clamp(0.7rem, 2.1vw, 1.75rem);
+  background: #192023;
+  border-bottom: 1px solid #414a4b;
+}
+.garage-chapters button,
+.garage-options button,
+.garage-full {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: #bdc7c7;
+  padding: 0.8rem 0.7rem;
+  font: 560 0.87rem/1.2 var(--body);
+  cursor: pointer;
+}
+.garage-chapters button {
+  border-bottom: 2px solid transparent;
+  min-height: 46px;
+}
+.garage-chapters button[aria-pressed="true"] {
+  border-color: #d8ac8a;
+  color: #fffbf4;
+}
+.garage-chapters button:hover,
+.garage-options button:hover {
+  color: #fff;
+}
+.garage-lens {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  background: #121719;
+}
+#folio.garage-folio .garage-lens img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+.garage-study-image {
+  transform-origin: 0 0;
+  transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+.garage-lens.has-detail .garage-study-image {
+  transform: translate(var(--detail-x), var(--detail-y))
+    scale(var(--detail-scale));
+}
+.garage-marker,
+.garage-shift {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: white;
+  font: 500 18px/1 var(--body);
+  cursor: zoom-in;
+  z-index: 1;
+}
+.garage-marker::before,
+.garage-shift::before {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  z-index: -1;
+  background: #182026c9;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #15192072;
+}
+.garage-marker:hover::before,
+.garage-marker:focus-visible::before,
+.garage-shift:hover::before {
+  background: #111b21;
+}
+.garage-full {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.75rem;
+  border: 1px solid #ccc9;
+  border-radius: 2px;
+  background: #192023db;
+  color: white;
+  min-height: 34px;
+  padding: 0.35rem 0.8rem;
+}
+.garage-options {
+  gap: 0.17rem 0.4rem;
+  margin: 0.45rem clamp(1rem, 2.4vw, 2rem) 0;
+}
+.garage-options button {
+  min-height: 36px;
+  padding: 0.45rem 0.45rem 0.35rem;
+  border-bottom: 1px solid #66757487;
+  font-size: 0.85rem;
+}
+.garage-options button[aria-pressed="true"] {
+  color: #ffe6cf;
+  border-color: #d8ac8a;
+}
+.garage-options button:first-child {
+  padding-left: 0;
+}
+.garage-caption {
+  padding: 1rem clamp(1rem, 2.4vw, 2rem) 1.6rem;
+}
+.garage-setting {
+  display: block;
+  color: #b0c0c0;
+  font: 500 0.77rem/1.45 var(--body);
+}
+.garage-caption h3 {
+  margin: 0.27rem 0 0.5rem;
+  color: #f7f5ed;
+  font: 400 clamp(1.5rem, 2.2vw, 2rem) / 1.15 var(--atlas-serif, Georgia, serif);
+}
+.garage-caption p {
+  margin: 0;
+  max-width: 65ch;
+  color: #e2e4df;
+  font: 400 0.94rem/1.5 var(--body);
+}
+.garage-report {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.18rem 0;
+  border-bottom: 1px solid #b9a38b;
+  color: #f2dcbe;
+  text-decoration: none;
+  font: 560 0.86rem/1.4 var(--body);
+}
+#folio .garage-page :is(button, a, input):focus-visible,
+#folio .garage-chapters button:focus-visible {
+  outline: 2px solid #fee6bb;
+  outline-offset: -2px;
+}
+.garage-paddle-bench {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.garage-shift {
+  cursor: pointer;
+  pointer-events: auto;
+  top: 38.6%;
+}
+.garage-shift:nth-child(2) {
+  left: 19.3%;
+}
+.garage-shift:nth-child(3) {
+  left: 52.5%;
+}
+.garage-shift:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.garage-dash {
+  position: absolute;
+  top: 34%;
+  left: 64%;
+  width: 14%;
+  text-align: center;
+  color: #e6f8ef;
+  text-shadow: 0 0 6px #bccbb48a;
+  font:
+    580 clamp(0.9rem, 2vw, 1.6rem) / 1.1 ui-monospace,
+    monospace;
+}
+.garage-simulator {
+  aspect-ratio: 8/5;
+}
+.garage-lens.has-ignition { container-type: inline-size; }
+.garage-ignition-hotspot {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: max(44px, 4.45%);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.garage-ignition-hotspot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(17px, 4.7cqw, 52px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid #f1c5a98c;
+  border-radius: inherit;
+  box-shadow: 0 0 6px #ae493c45;
+}
+.garage-ignition-hotspot:is(:hover, :focus-visible, [data-on="true"])::after {
+  border-color: #ffdab2;
+  box-shadow: 0 0 9px #e4674b99, inset 0 0 5px #f493573f;
+}
+.garage-ignition-hotspot:active::after { transform: translate(-50%, -50%) scale(.94); }
+.garage-tachometer { position: absolute; pointer-events: none; }
+.garage-lens.has-detail :is(.garage-ignition-hotspot, .garage-tachometer) { display: none; }
+.garage-ignition-controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(.45rem, 1.4vw, 1.2rem);
+  padding: .12rem clamp(1rem, 2.4vw, 2rem);
+  border-top: 1px solid #394347;
+  background: #131a1d;
+  color: #e9edeb;
+  font: 550 .85rem/1.25 var(--body);
+}
+.garage-ignition-controls button {
+  border: 0;
+  min-height: 44px;
+  padding: 0 .15rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.garage-ignition-controls button:first-child::before {
+  content: "";
+  display: inline-block;
+  width: .44rem; height: .44rem;
+  margin-right: .46rem;
+  border-radius: 50%;
+  background: #ad675b;
+}
+.garage-ignition-controls[data-on="true"] button:first-child::before {
+  background: #f4ad83;
+  box-shadow: 0 0 5px #ed8d6770;
+}
+.garage-ignition-controls button:hover { color: #ffe2c3; }
+.garage-ignition-controls button:disabled { color: #87918f; cursor: default; }
+.garage-ignition-status { font-size: .78rem; font-weight: 400; color: #c3cdca; }
+.garage-engine-rpm { margin-left: auto; color: #e4d3bb; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 470px) {
+  .garage-ignition-controls { flex-wrap: wrap; gap: 0 .65rem; }
+  .garage-ignition-status:not(:empty) { order: 4; flex-basis: 100%; padding-bottom: .45rem; }
+}
+#folio.garage-folio .garage-simulator img {
+  object-fit: contain;
+}
+#folio.garage-folio .garage-simulator .garage-connect-screen {
+  inset: 36.05% auto auto 47.15%;
+  width: 27.95%;
+  height: 11.08%;
+  object-fit: fill;
+  opacity: .86;
+  clip-path: polygon(1.3% 0, 98.7% 0, 100% 5%, 99.6% 95%, 98.6% 100%, 4.4% 100%, 2.9% 76%, 0 38%, .4% 9%);
+  pointer-events: none;
+}
+.garage-capture-switch {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #b9a38b;
+  margin-right: 1.1rem;
+  cursor: pointer;
+}
+#folio.garage-folio .garage-connect-screen[hidden],
+.garage-capture-switch[hidden] {
+  display: none;
+}
+.garage-pressure {
+  clip-path: inset(0 calc(100% - var(--comparison)) 0 0);
+}
+.garage-divider {
+  position: absolute;
+  inset: 0 auto 0 var(--comparison);
+  border-left: 2px solid #ffe4b9;
+  pointer-events: none;
+}
+.garage-compare {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem clamp(1rem, 2.4vw, 2rem);
+  font: 500 0.8rem/1.4 var(--body);
+  background: #11181b;
+  color: #e9e7de;
+}
+.garage-compare input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 27px;
+  cursor: ew-resize;
+  accent-color: #e6cfad;
+}
+.garage-archive {
+  margin: 0;
+  background: #141a1c;
+}
+.garage-race-photo {
+  display: block;
+  width: min(100%, 594px);
+  margin: 0 auto;
+  border: 0;
+}
+.garage-photo-note {
+  display: grid;
+  gap: 0.18rem;
+  padding: 0.7rem clamp(1rem, 2.4vw, 2rem);
+  color: #eee9e2;
+  font: 450 0.85rem/1.4 var(--body);
+}
+#folio .garage-photo-note a {
+  width: fit-content;
+  color: #d3c7b9;
+  font-size: 0.75rem;
+  text-underline-offset: 0.16em;
+}
+@media (max-width: 780px) {
+  #folio.garage-folio {
+    width: calc(100vw - 1rem);
+  }
+  #folio.garage-folio .folio-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #folio.garage-folio .dialog-close {
+    grid-area: 1 / 1;
+    top: 0.3rem;
+    margin: 0.3rem 0.3rem 0 0;
+    width: 34px;
+    height: 34px;
+  }
+  #folio.garage-folio .plate {
+    grid-area: 1/1;
+    height: auto;
+  }
+  #folio.garage-folio .folio-text {
+    grid-area: 2/1;
+    padding: 1.35rem 1.3rem 1.6rem;
+  }
+  .garage-chapters {
+    padding: 0 2.6rem 0 0.3rem;
+    flex-wrap: nowrap;
+  }
+  .garage-chapters button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.77rem 0.34rem;
+    font-size: 0.8rem;
+  }
+  .garage-options {
+    gap: 0.05rem 0.35rem;
+  }
+  .garage-options button {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+  .garage-caption {
+    padding-top: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garage-study-image {
+    transition: none;
+  }
+}

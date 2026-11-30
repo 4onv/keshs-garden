@@ -1,0 +1,293 @@
+#map-dialog {
+  width: min(1060px, 94vw);
+  color: #243b3c;
+  border-radius: 5px;
+  background: #fbfaf4;
+  overscroll-behavior: contain;
+}
+#map-dialog::backdrop {
+  background: #10263279;
+  backdrop-filter: blur(4px);
+}
+.survey-sheet {
+  padding: clamp(18px, 2.5vw, 35px);
+}
+.survey-header,
+.survey-footer,
+.survey-footer nav,
+.survey-studies {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.survey-header {
+  margin-bottom: 19px;
+}
+.survey-header h2 {
+  font: 400 clamp(2rem, 3.6vw, 3rem) / 1.08 var(--atlas-serif);
+  letter-spacing: -0.05em;
+}
+.survey-header .dialog-close {
+  position: static;
+  color: #263e3e;
+  background: transparent;
+  border-color: #80928a72;
+  width: 36px;
+  height: 36px;
+}
+.survey-header .dialog-close:hover {
+  background: #e0e8e3;
+}
+.survey-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(195px, 1fr);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: center;
+}
+.survey-figure {
+  margin: 0;
+  min-width: 0;
+}
+.survey-chart {
+  width: 100%;
+  position: relative;
+  background: #dce5df;
+  border: 1px solid #8c9c91;
+}
+.survey-chart img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.survey-figure figcaption {
+  margin-top: 9px;
+  color: #526760;
+  font: 400 0.78rem/1.4 var(--body);
+}
+.survey-pin {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #263d39;
+  background: #fafbf3f5;
+  border: 1.5px solid #475f54;
+  box-shadow: 0 1px 4px #3140353f;
+  font: 650 0.78rem/1 var(--body);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.survey-pin::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+}
+.survey-pin::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  height: 6px;
+  border-left: 1px solid #475f54;
+  pointer-events: none;
+}
+.survey-pin.emphasized,
+.survey-pin[aria-current] {
+  color: #fff;
+  background: #294d48;
+}
+.survey-directory h3 {
+  font: 400 1.32rem/1.2 var(--atlas-serif);
+  padding-bottom: 9px;
+}
+.survey-directory ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.survey-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 5px;
+  text-decoration: none;
+  border-top: 1px solid #ced5cb;
+  color: #213b37;
+}
+.survey-directory li:last-child .survey-row {
+  border-bottom: 1px solid #ced5cb;
+}
+.survey-row strong {
+  display: block;
+  font: 400 clamp(1.06rem, 1.55vw, 1.28rem) / 1.15 var(--atlas-serif);
+}
+.survey-row small {
+  display: block;
+  margin-top: 2px;
+  color: #52645f;
+  font: 400 0.79rem/1.25 var(--body);
+}
+.survey-number {
+  color: #64786f;
+  font: 550 0.74rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.survey-row.emphasized,
+.survey-row[aria-current] {
+  background: #e7ece4;
+}
+.survey-footer {
+  border-top: 1px solid #c3cdc3;
+  padding-top: 13px;
+  margin-top: 20px;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+}
+.survey-footer nav,
+.survey-studies {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px clamp(10px, 1.5vw, 22px);
+}
+.survey-footer button {
+  color: #354f48;
+  font: 500 0.83rem/1.5 var(--body);
+  min-height: 30px;
+  padding: 1px 0;
+}
+.survey-footer button:hover,
+.survey-footer button[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.survey-sheet :focus-visible {
+  outline: 2px solid #345f54;
+  outline-offset: 3px;
+}
+#route-map > #route-count {
+  color: #fff8ea;
+  font: 500 0.78rem/1.3 var(--body);
+  letter-spacing: 0;
+  text-shadow: 0 1px 4px #253746;
+}
+#world.in-transit .world-hud {
+  opacity: 1;
+  pointer-events: none;
+}
+#world.in-transit .world-hud button {
+  pointer-events: none;
+}
+.scene.departing {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+.scene.arriving {
+  z-index: 1;
+}
+dialog.leaving[open] {
+  animation: close-atlas-sheet 0.2s ease-in both;
+  pointer-events: none;
+}
+dialog.leaving::backdrop {
+  animation: dissolve-atlas-backdrop 0.2s ease both;
+}
+@keyframes close-atlas-sheet {
+  to {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes dissolve-atlas-backdrop {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 710px) {
+  #map-dialog {
+    width: min(96vw, 550px);
+  }
+  .survey-sheet {
+    padding: 16px;
+  }
+  .survey-header {
+    margin-bottom: 12px;
+  }
+  .survey-body {
+    display: block;
+  }
+  .survey-chart {
+    width: min(100%, 490px);
+    margin-inline: auto;
+  }
+  .survey-directory {
+    margin-top: 13px;
+  }
+  .survey-directory h3 {
+    font-size: 1.1rem;
+    padding-bottom: 6px;
+  }
+  .survey-directory ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .survey-row {
+    min-height: 48px;
+    gap: 7px;
+    padding: 6px 2px;
+  }
+  .survey-directory li:last-child .survey-row {
+    border-bottom: 0;
+  }
+  .survey-row strong {
+    font-size: 1.03rem;
+  }
+  .survey-row small {
+    font-size: 0.72rem;
+  }
+  .survey-figure figcaption {
+    font-size: 0.72rem;
+  }
+  .survey-pin {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+  .survey-footer {
+    margin-top: 11px;
+    padding-top: 7px;
+    gap: 0 18px;
+  }
+}
+@media (max-height: 550px) and (min-width: 711px) {
+  .survey-sheet {
+    padding: 12px 18px;
+  }
+  .survey-header {
+    margin-bottom: 9px;
+  }
+  .survey-body {
+    grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+  }
+  .survey-directory ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 9px;
+  }
+  .survey-chart {
+    max-width: 61dvh;
+    margin-inline: auto;
+  }
+  .survey-directory h3 {
+    font-size: 1.1rem;
+  }
+  .survey-footer {
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+}

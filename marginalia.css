@@ -1,0 +1,72 @@
+.marginalia-anchor {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  min-width: 40px;
+  min-height: 36px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.marginalia-mark {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 45%;
+  background: transparent;
+  box-shadow: none;
+  color: #fff9e9;
+  cursor: help;
+  pointer-events: auto;
+}
+
+.marginalia-mark[hidden] {
+  display: none;
+}
+
+.marginalia-mark::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  bottom: 5%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #6c665a;
+  border-radius: 50%;
+  background: #fff9e1;
+  box-shadow: 0 0 0 1.5px #fff7df9c;
+}
+
+.marginalia-caption {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  max-width: 145px;
+  padding: 4px 8px;
+  transform: translateX(-50%);
+  border: 1px solid #ead9b275;
+  border-radius: 2px;
+  background: #293746ed;
+  color: #fff9e9;
+  font: 500 12px/1.35 var(--body, system-ui, sans-serif);
+  text-align: center;
+  text-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.marginalia-mark:focus-visible {
+  outline: 1px solid #fff4ca;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px #444653;
+}
+.marginalia-mark:focus-visible .marginalia-caption {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .marginalia-mark:hover .marginalia-caption {
+    opacity: 1;
+  }
+}
