@@ -28,24 +28,24 @@ export function mountGateView(container, plane, { onLook } = {}) {
   // Work in fractions of the artwork so the door and its hit target stay together.
   function paint() {
     if (!base) return;
-    const horizonSpan = height / base;
-    const skySpan = Math.min(horizonSpan, 0.39);
-    const horizonTop = bound(0.59 - 0.52 * horizonSpan, 0, 1 - horizonSpan);
-    const skyTop = 0.205 - skySpan / 2;
-    const span = horizonSpan + (skySpan - horizonSpan) * pitch;
-    const top = horizonTop + (skyTop - horizonTop) * pitch;
-    // Pivot around the current view, including when looking into the sky.
-    // The small overscan keeps the painting edge outside the camera's travel.
-    const pointerCamera = hover.matches && !motion.matches;
-    const size = (height / span) * (pointerCamera ? 1.085 : 1);
+    const narrow = width / height <= 1.05;
+    // Anchor the illustrated door by its centre. When looking up, frame the
+    // hidden star instead. Both hit targets travel with the same plane.
+    const size = height * ((narrow ? 1.19 : 1.74) + pitch * (narrow ? 2 : 1.55));
+    const centre = width * (0.5 + (narrow ? 0 : 0.22) * (1 - pitch));
+    const y = height * ((narrow ? 0.56 : 0.485) - pitch * 0.06);
+    const focus = 0.59 - 0.36 * pitch;
     const panX = gazeX * Math.min(width * 0.023, 48);
     const panY = gazeY * Math.min(height * 0.024, 28);
     const cameraDistance = Math.max(width, height) * 1.45;
     plane.style.transform = [
-      `translate3d(${width / 2 - panX}px, ${height / 2 - panY}px, 0)`,
+      `translate3d(${centre - panX}px, ${y - panY}px, 0)`,
       `perspective(${cameraDistance}px) rotateY(${-gazeX * 1.6}deg) rotateX(${gazeY * 1.1}deg)`,
-      `scale(${size / base}) translate(${-base / 2}px, ${-(top + span / 2) * base}px)`,
+      `scale(${size / base}) translate(${-base / 2}px, ${-focus * base}px)`,
     ].join(" ");
+    container.style.setProperty("--sky-x", -panX * .48 + "px");
+    container.style.setProperty("--sky-y", (pitch * height * .12 - panY * .48) + "px");
+    container.style.setProperty("--look", pitch);
     if (pitch !== reportedPitch) {
       reportedPitch = pitch;
       onLook?.(pitch);

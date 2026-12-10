@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 310" role="img" aria-label="Kesh’s Garden">
+  <defs>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".63" stop-color="#eef5ff"/><stop offset="1" stop-color="#b8d0fd"/></linearGradient>
+    <path id="e" fill-rule="evenodd" d="M99 86H34Q35 103 51 103Q63 103 67 95H98Q89 124 49 124Q0 124 0 77Q0 30 51 30Q103 30 99 86ZM34 69H66Q66 53 51 53Q36 53 34 69Z"/>
+    <path id="s" d="M92 61H60Q59 52 46 52Q36 52 36 58C36 70 94 60 94 94Q94 124 47 124Q1 124 0 93H33Q35 103 48 103Q60 103 60 97C60 85 3 94 3 60Q3 30 47 30Q90 30 92 61Z"/>
+  </defs>
+  <g transform="translate(55 17) skewX(-11)" fill="url(#ice)" fill-rule="evenodd">
+    <path d="M0 0H37V46L78 0H123L71 55L102 122H61L43 81L37 88V122H0Z"/>
+    <use href="#e" x="100"/><use href="#s" x="200"/>
+    <path d="M299 0H334V44Q344 30 366 30Q398 30 398 65V122H363V73Q363 59 350 59Q334 59 334 78V122H299Z"/>
+    <path d="M405 0H439L423 42H402Z"/><use href="#s" x="426"/>
+  </g>
+  <g transform="translate(32 157) skewX(-11) scale(.915 1.1)" fill="url(#ice)" fill-rule="evenodd">
+    <path d="M121 43H82Q78 28 62 28Q37 28 37 62Q37 96 64 96Q83 96 87 81H64V56H122V122H96L94 111Q80 125 56 125Q0 125 0 63Q0 -2 63 -2Q116 -2 121 43Z"/>
+    <path d="M194 32H229V122H194V111Q185 124 166 124Q128 124 128 77Q128 30 166 30Q185 30 194 43ZM179 57Q163 57 163 77Q163 97 179 97Q195 97 195 77Q195 57 179 57Z"/>
+    <path d="M237 32H272V49Q281 29 306 31V64Q272 62 272 86V122H237Z"/>
+    <path d="M373 0H408V122H373V111Q364 124 345 124Q307 124 307 77Q307 30 345 30Q364 30 373 43ZM358 57Q342 57 342 77Q342 97 358 97Q374 97 374 77Q374 57 358 57Z"/>
+    <use href="#e" x="414"/>
+    <path d="M520 32H555V44Q565 30 587 30Q619 30 619 65V122H584V73Q584 59 571 59Q555 59 555 78V122H520Z"/>
+  </g>
+</svg>

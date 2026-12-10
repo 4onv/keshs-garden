@@ -6,17 +6,21 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#829abe" />
+    <meta name="theme-color" content="#050c20" />
     <meta
       name="description"
-      content="My project portfolio. Pass through a celestial doorway, visit six islands and explore the constellations above them."
+      content="Kesh’s Garden is an interactive portfolio of software and engineering projects. Explore six islands or find projects in the constellations."
     />
-    <title>Sky Atlas — My portfolio</title>
+    <meta property="og:title" content="Kesh’s Garden" />
+    <meta property="og:description" content="Explore six islands of engineering and software projects, from airflow simulation to typing analysis." />
+    <meta property="og:image" content="https://4onv.github.io/keshs-garden/assets/garden-preview.jpg" />
+    <meta property="og:url" content="https://4onv.github.io/keshs-garden/" />
+    <title>Kesh’s Garden — My portfolio</title>
     <link rel="icon" href="./assets/atlas-mark.svg" type="image/svg+xml" />
     <link
       rel="preload"
       as="image"
-      href="./art/celestial-day.webp"
+      href="./art/celestial-night.webp"
       fetchpriority="high"
     />
     <link rel="stylesheet" href="./style.css" />
@@ -29,23 +33,32 @@
     <link rel="stylesheet" href="./kiln-landing.css" />
     <link rel="stylesheet" href="./type-studio.css" />
     <link rel="stylesheet" href="./typebench-session.css" />
+    <link rel="stylesheet" href="./garden.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <main
       id="world"
-      aria-label="Sky Atlas, my project portfolio"
-      data-place="gate"
+      aria-label="Kesh’s Garden, my project portfolio"
+      data-place="gate" data-night="true"
     >
       <section class="scene active" id="gate" aria-label="The Celestial Gate">
+        <div class="garden-sky" aria-hidden="true"></div>
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+          <defs>
+            <clipPath id="arch" clipPathUnits="objectBoundingBox">
+              <path transform="scale(.00125)" d="M400 327L403 351L410 355L403 358L403 368L410 374L411 365L414 377L421 381L424 374L425 384L433 389L439 385L438 393L445 400L451 397L450 407L454 411L460 409L456 418L460 422L455 429V575L462 585L461 596L468 601V605L487 612V628L789 800H11L313 628V612L332 605V601L339 596L338 585L345 575V429L340 422L344 418L340 409L346 411L350 407L349 397L355 400L362 393L361 385L367 389L375 384L376 374L379 381L386 377L389 365L390 374L397 368V358L390 355L397 351Z"/>
+            </clipPath>
+          </defs>
+        </svg>
         <div id="gate-plane">
           <img
-            id="gate-day"
-            src="./art/celestial-day.webp"
-            alt="An ivory and gold doorway at the end of a marble causeway, among pillars that rise out of the clouds."
+            id="gate-night"
+            src="./art/celestial-night.webp"
+            alt="An ivory and gold doorway at the end of a marble causeway, beneath the stars."
             fetchpriority="high"
           />
-          <img id="gate-night" alt="" aria-hidden="true" />
+
           <button
             type="button"
             id="through-gate"
@@ -62,7 +75,7 @@
             <span>✧</span>
           </button>
         </div>
-        <h1 class="sr-only">Sky Atlas, my project journal</h1>
+        <h1 class="garden-title"><img src="./assets/garden.svg" alt="Kesh’s Garden" /></h1>
       </section>
       <section
         class="scene"
@@ -113,20 +126,6 @@
             ><span>Map</span>
           </button>
           <button
-            id="light-switch"
-            class="chrome-label"
-            type="button"
-            aria-pressed="false"
-            aria-label="Switch the gate to night"
-          >
-            <svg class="glyph">
-              <use
-                id="light-symbol"
-                href="./assets/journey-icons.svg#moon"
-              /></svg
-            ><span id="light-label">Night</span>
-          </button>
-          <button
             id="sound"
             class="chrome-label sound"
             aria-pressed="false"
@@ -145,16 +144,16 @@
         <div class="place-caption">
           <div class="caption-overline">
             <span class="solar-dot"></span
-            ><span id="time-label">Celestial Gate · Afternoon</span>
+            ><span id="time-label">Toronto, Canada</span>
           </div>
-          <h2 id="place-name">Sky Atlas</h2>
-          <p id="place-detail">A collection of projects in the clouds.</p>
+          <h2 id="place-name">Kesh’s Garden</h2>
+          <p id="place-detail"></p>
         </div>
         <div class="movement">
           <button id="advance" class="travel-action">
-            <span id="advance-label">Explore the islands</span>
+            <span id="advance-label">Enter garden</span>
           </button>
-          <span id="travel-hint">Or select the door</span>
+          <span id="travel-hint"></span>
         </div>
         <button
           id="look-up"
@@ -265,7 +264,7 @@
     </dialog>
     <noscript
       ><div class="no-script">
-        Enable JavaScript to travel through Sky Atlas’s islands and night sky.
+        Enable JavaScript to explore Kesh’s Garden.
       </div></noscript
     >
   </body>

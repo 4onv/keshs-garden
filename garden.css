@@ -1,0 +1,67 @@
+/* The same cobalt field, orbital pen strokes and slanted lettering as the Toronto banner. */
+#gate {
+  --look: 0;
+  background: radial-gradient(ellipse 71% 88% at 72% 54%, #1b51bf, #0b2464 37%, #071333 78%, #050c20);
+}
+.garden-sky {
+  position: absolute;
+  inset: -20% -7% -6%;
+  background: url("./assets/garden-stars.svg") center/cover, url("./assets/garden-sky.svg") center/100% 100%;
+  transform: translate3d(var(--sky-x,0px),var(--sky-y,0px),0);
+  pointer-events: none;
+}
+#gate-night { clip-path: url(#arch); }
+
+.garden-title {
+  position: absolute;
+  width: min(42vw, 79vh);
+  left: 8%;
+  top: 46%;
+  transform: translateY(-50%) translate3d(var(--sky-x,0px),0,0);
+  opacity: calc(1 - 2 * var(--look));
+  pointer-events: none;
+  margin: 0;
+}
+.garden-title img { display:block; width:100% }
+#world[data-place="gate"] .lens-shade { background: linear-gradient(0deg,#030b21a6,transparent 16%); }
+#world[data-place="gate"] .atlas-tools {
+  background: none; border: 0; box-shadow:none; backdrop-filter:none; gap:1rem;
+}
+#world[data-place="gate"] .atlas-brand,
+#world[data-place="gate"] .chrome-label,
+#world[data-place="gate"] #look-up {
+  font: 500 15px/1.2 Arial,sans-serif; letter-spacing:.01em; color:#e2eaff; text-shadow:none;
+}
+#world[data-place="gate"] .atlas-brand {font-weight:700}
+#world[data-place="gate"] .atlas-brand img {width:26px;height:26px}
+#world[data-place="gate"] .place-caption,
+#world[data-place="gate"] #travel-hint {display:none}
+#world[data-place="gate"] .world-hud {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 4% max(4vh,env(safe-area-inset-bottom));
+}
+#world[data-place="gate"] .movement {position:static;transform:none;max-width:none;margin:0}
+#world[data-place="gate"] #advance {
+  font: 600 17px/1.2 Arial,sans-serif; padding:8px 0; gap:22px;
+  border:0; border-radius:0; box-shadow:none; color:#fff; background:none;
+}
+#world[data-place="gate"] #advance::after {
+  content:""; width:50px; height:16px; background:#ffbf88;
+  clip-path:polygon(0 45%,92% 45%,78% 5%,83% 5%,100% 50%,83% 95%,78% 95%,92% 55%,0 55%);
+  transition:transform .2s;
+}
+#world[data-place="gate"] #advance:hover::after {transform:translateX(6px)}
+#world[data-place="gate"] button:focus-visible {outline:2px solid #ffbf88;outline-offset:4px}
+#world[data-place="gate"] #look-up {align-self:center;min-height:44px}
+@media(max-aspect-ratio: 21/20){
+  #gate {background:radial-gradient(ellipse 88% 63% at 50% 59%,#1b51bf,#0b2464 45%,#050c20)}
+  .garden-title {width:min(72vw,42vh);top:23%;left:50%;transform:translate(-50%,-50%)}
+  .garden-sky {inset:-18% -64% -6%}
+  #world[data-place="gate"] .atlas-tools {gap:0}
+  #world[data-place="gate"] .world-hud {padding:0 5% max(20px,env(safe-area-inset-bottom))}
+  #world[data-place="gate"] #advance {font-size:15px;gap:12px}
+  #world[data-place="gate"] #advance::after {width:32px}
+  #world[data-place="gate"] .atlas-brand,#world[data-place="gate"] .chrome-label,
+  #world[data-place="gate"] #look-up {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#world[data-place="gate"] #advance::after {transition:none}}

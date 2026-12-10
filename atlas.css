@@ -9,11 +9,10 @@
   --atlas-serif: Baskervville, Georgia, serif;
 }
 body {
-  background: #8aa4c6;
+  background: #050c20;
 }
 #gate {
-  background: #acc7ed url("./art/celestial-day.webp") center 70% / cover
-    no-repeat;
+  background: #050c20;
   touch-action: none;
   cursor: grab;
 }
@@ -35,13 +34,6 @@ body {
   height: 100%;
   display: block;
   pointer-events: none;
-}
-#gate-night {
-  opacity: 0;
-  transition: opacity 0.42s ease;
-}
-#world[data-night="true"] #gate-night {
-  opacity: 1;
 }
 #through-gate {
   position: absolute;
@@ -132,7 +124,6 @@ body {
 .atlas-tools #sound[aria-pressed="true"] {
   background: #dee5e424;
 }
-#world:not([data-place="gate"]) #light-switch,
 #world:not([data-place="gate"]) #look-up,
 #world[data-place="gate"] .route-index {
   display: none;

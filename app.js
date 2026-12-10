@@ -61,8 +61,8 @@ const sky = mountNight($("#stars"), {
   },
 });
 
-let gateNight = false,
-  gatePitch = 0;
+const gateNight = true;
+let gatePitch = 0;
 const marginalia = mountMarginalia({
   gatePlane: $("#gate-plane"),
   landingPlane: $("#landing-plane"),
@@ -121,7 +121,7 @@ $("#signature-star").addEventListener("click", () =>
     id: "zodiac-intro",
     title: "A note in the stars",
     description:
-      "I love picking out the zodiac in a dark sky, so I tucked all twelve signs into this atlas. Each has a little note of its own. — me",
+      "I love picking out the zodiac in a dark sky, so I tucked all twelve signs in the garden. Each has a little note of its own. — me",
     actionLabel: "Find the constellations",
     action: async () => {
       hideDiscovery();
@@ -136,41 +136,6 @@ $("#brand-home").addEventListener("click", (event) => {
   if (place === "gate") gateView.lookAt(0);
   else go("gate");
 });
-async function setLight(night) {
-  const button = $("#light-switch");
-  button.disabled = true;
-  try {
-    if (night) {
-      const image = $("#gate-night");
-      if (!image.getAttribute("src")) image.src = "./art/celestial-night.webp";
-      await image.decode();
-    }
-    gateNight = night;
-    world.dataset.night = String(night);
-    button.setAttribute("aria-pressed", String(night));
-    button.setAttribute(
-      "aria-label",
-      night ? "Switch the gate to afternoon" : "Switch the gate to night",
-    );
-    $("#light-symbol").setAttribute(
-      "href",
-      "./assets/journey-icons.svg#" + (night ? "sun" : "moon"),
-    );
-    $("#light-label").textContent = night ? "Afternoon" : "Night";
-    if (place === "gate") sound.setPlace(place, 0, night);
-    refreshLook(gatePitch);
-    updateHud();
-    hideDiscovery();
-  } catch {
-    gateNight = false;
-    world.dataset.night = "false";
-    announce.textContent =
-      "The night painting could not load. Select Night to try again.";
-  } finally {
-    button.disabled = false;
-  }
-}
-$("#light-switch").addEventListener("click", () => setLight(!gateNight));
 portrait.addEventListener("change", updateHud);
 
 function locationHash(next, index) {
@@ -189,11 +154,11 @@ function updateHud() {
   const stop = fieldStops[selectedIsland];
   const hud = {
     gate: [
-      gateNight ? "Celestial Gate · Moonlight" : "Celestial Gate · Afternoon",
-      "Sky Atlas",
-      "A collection of projects in the clouds.",
-      "Explore the islands",
-      "Or select the door",
+      "Toronto, Canada",
+      "Kesh’s Garden",
+      "",
+      "Enter garden",
+      "",
     ],
     isles: [
       "Golden hour",
@@ -360,7 +325,7 @@ new ResizeObserver(() => {
 }).observe(world);
 async function prepareScene(next, index) {
   const sources = {
-    gate: gateNight ? "./art/celestial-night.webp" : "./art/celestial-day.webp",
+    gate: "./art/celestial-night.webp",
     isles: "./art/" + fieldStops[index ?? lastIsland].flightImage,
     island: landingCover(fieldStops[index ?? selectedIsland]),
     stars: "./art/star-sea-sphere.webp",
